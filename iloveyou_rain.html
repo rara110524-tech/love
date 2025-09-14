@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I Love You Rain</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffd6e0, #e0c3fc);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+    .falling-text {
+      position: absolute;
+      font-size: 24px;
+      color: #ff69b4;
+      cursor: pointer;
+      user-select: none;
+      animation: fall 5s linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10vh); opacity: 1; }
+      100% { transform: translateY(110vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    function createText() {
+      const text = document.createElement('div');
+      text.className = 'falling-text';
+      text.innerText = 'I love you';
+      text.style.left = Math.random() * 90 + 'vw';
+      text.style.top = '-5vh';
+
+      text.onclick = () => {
+        text.innerText = '❤️';
+        text.style.fontSize = '28px';
+      };
+
+      document.body.appendChild(text);
+
+      setTimeout(() => {
+        text.remove();
+      }, 5000);
+    }
+
+    setInterval(createText, 500);
+  </script>
+</body>
+</html>
